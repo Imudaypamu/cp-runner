@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "problem": { "name": "Max pair", "group": "CP Runner tour", "url": "", "timeLimit": 2000, "memoryLimit": 256, "interactive": false },
+  "tests": [
+    { "id": "m1", "input": "2\n4 4\n", "output": "8\n" },
+    { "id": "m2", "input": "4\n1 9 3 7\n", "output": "16\n" },
+    { "id": "m3", "input": "3\n-1 -2 -3\n", "output": "-3\n" }
+  ],
+  "checker": null,
+  "stress": null,
+  "history": []
+}

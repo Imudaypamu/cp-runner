@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "problem": { "name": "Pairs with sum k", "group": "CP Runner stress tour", "url": "", "timeLimit": 2000, "memoryLimit": 256, "interactive": false },
+  "tests": [
+    { "id": "s1", "input": "4 5\n1 4 2 3\n", "output": "2\n" }
+  ],
+  "checker": null,
+  "stress": { "gen": "gen.py", "brute": "brute.py", "iterations": 300 },
+  "history": []
+}

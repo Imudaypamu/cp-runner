@@ -1,0 +1,27 @@
+{
+  "maxDevices": 5,
+  "allAccess": {
+    "price": "",
+    "buyUrl": "",
+    "lemonsqueezy": {
+      "storeId": "",
+      "productId": ""
+    },
+    "gumroad": {
+      "productId": ""
+    },
+    "name": "All-Access Pro",
+    "includes": "AlgoTrack, Big-O Lens, CP Runner, Recall Cards, LectureMark, Cite Lens, FocusForge, Contest Hub and Opaline"
+  },
+  "product": {
+    "price": "",
+    "buyUrl": "",
+    "lemonsqueezy": {
+      "storeId": "",
+      "productId": ""
+    },
+    "gumroad": {
+      "productId": ""
+    }
+  }
+}

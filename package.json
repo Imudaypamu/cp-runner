@@ -1,0 +1,71 @@
+{
+  "name": "cp-runner",
+  "displayName": "CP Runner: Test Cases, Verdicts & Stress Testing",
+  "description": "Competitive programming test runner: run every sample with one key and get Accepted, Wrong answer, Time limit, Runtime error or Compilation error, with a side-by-side diff. Competitive Companion import, sample paste, C++, C, Python, Java, JavaScript, Go, Rust, Kotlin and Ruby.",
+  "version": "1.0.0",
+  "publisher": "imudaypamu",
+  "author": { "name": "Imudaypamu", "url": "https://github.com/Imudaypamu" },
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": { "color": "#0b3d2e", "theme": "dark" },
+  "repository": { "type": "git", "url": "https://github.com/Imudaypamu/cp-runner.git" },
+  "bugs": { "url": "https://github.com/Imudaypamu/cp-runner/issues" },
+  "homepage": "https://github.com/Imudaypamu/cp-runner#readme",
+  "engines": { "vscode": "^1.85.0" },
+  "categories": ["Education", "Testing", "Programming Languages", "Other"],
+  "keywords": ["competitive programming", "codeforces", "atcoder", "codechef", "leetcode", "test cases", "stress testing", "competitive companion", "icpc", "students"],
+  "main": "./extension.js",
+  "activationEvents": ["onStartupFinished"],
+  "contributes": {
+    "commands": [
+      { "command": "cpRunner.run", "title": "Run Tests", "category": "CP Runner", "icon": "$(play)" },
+      { "command": "cpRunner.dashboard", "title": "Open Dashboard", "category": "CP Runner", "icon": "$(beaker)" },
+      { "command": "cpRunner.addTest", "title": "Add Test", "category": "CP Runner" },
+      { "command": "cpRunner.pasteSamples", "title": "Add Tests from Clipboard (Problem Statement)", "category": "CP Runner" },
+      { "command": "cpRunner.newProblem", "title": "New Problem…", "category": "CP Runner" },
+      { "command": "cpRunner.openTests", "title": "Open Tests File (JSON)", "category": "CP Runner" },
+      { "command": "cpRunner.checkToolchains", "title": "Check Installed Compilers", "category": "CP Runner" },
+      { "command": "cpRunner.stress", "title": "Stress Test ✦", "category": "CP Runner" },
+      { "command": "cpRunner.setChecker", "title": "Set Custom Checker… ✦", "category": "CP Runner" },
+      { "command": "cpRunner.toggleRunOnSave", "title": "Toggle Run on Save ✦", "category": "CP Runner" },
+      { "command": "cpRunner.history", "title": "Show Run History ✦", "category": "CP Runner" },
+      { "command": "cpRunner.premium", "title": "Basic & Premium…", "category": "CP Runner", "icon": "$(sparkle)" },
+      { "command": "cpRunner.enterLicense", "title": "Enter Premium Licence Key…", "category": "CP Runner" },
+      { "command": "cpRunner.runFile", "title": "Run Tests of a File", "category": "CP Runner" }
+    ],
+    "menus": {
+      "commandPalette": [{ "command": "cpRunner.runFile", "when": "false" }],
+      "editor/title": [{ "command": "cpRunner.run", "group": "navigation", "when": "config.cpRunner.titleButton && resourceExtname =~ /^\\.(cpp|cc|cxx|c|py|java|js|mjs|go|rs|kt|rb)$/" }],
+      "editor/context": [{ "command": "cpRunner.run", "group": "9_cprunner", "when": "resourceExtname =~ /^\\.(cpp|cc|cxx|c|py|java|js|mjs|go|rs|kt|rb)$/" }]
+    },
+    "keybindings": [
+      { "command": "cpRunner.run", "key": "ctrl+alt+r", "mac": "cmd+alt+r", "when": "editorTextFocus && resourceExtname =~ /^\\.(cpp|cc|cxx|c|py|java|js|mjs|go|rs|kt|rb)$/" }
+    ],
+    "configuration": {
+      "title": "CP Runner",
+      "properties": {
+        "cpRunner.compareMode": { "type": "string", "enum": ["tokens", "lines", "exact", "float", "nocase"], "enumDescriptions": ["Ignore all extra spaces and blank lines (most judges)", "Same lines, ignoring trailing spaces", "Byte for byte (only the final newline is ignored)", "Tokens, numbers equal within cpRunner.epsilon", "Tokens, ignoring upper and lower case"], "default": "tokens", "description": "How output is compared with the expected answer. Each problem can override it in the dashboard." },
+        "cpRunner.epsilon": { "type": "number", "default": 0.000001, "description": "Allowed absolute or relative error in the floating-point compare mode." },
+        "cpRunner.timeLimitMs": { "type": "number", "default": 0, "description": "Time limit per test in milliseconds. 0 = the problem's limit from Competitive Companion, else 3000." },
+        "cpRunner.toolchains": {
+          "type": "object", "default": {},
+          "markdownDescription": "Override compile and run commands per language: `cpp`, `c`, `python`, `java`, `javascript`, `go`, `rust`, `kotlin`, `ruby`. Placeholders: `{file}` source, `{exe}` built program, `{out}` build folder, `{base}` file name without extension, `{dir}` source folder. Example: `{ \"cpp\": { \"compile\": \"g++ -std=c++20 -O2 -DLOCAL -o \\\"{exe}\\\" \\\"{file}\\\"\" }, \"python\": { \"run\": \"pypy3 \\\"{file}\\\"\" } }`"
+        },
+        "cpRunner.defaultLanguage": { "type": "string", "enum": ["cpp", "c", "python", "java", "javascript", "go", "rust", "kotlin", "ruby"], "default": "cpp", "description": "Language of the files created for problems sent from Competitive Companion." },
+        "cpRunner.problemsFolder": { "type": "string", "default": "", "description": "Folder (relative to the workspace) where new problem files are created. Empty = the workspace root." },
+        "cpRunner.templates": { "type": "object", "default": {}, "markdownDescription": "Your own starting code per language, as a path to a file: `{ \"cpp\": \"templates/main.cpp\" }`. `{base}`, `{problem}`, `{url}` and `{date}` are filled in." },
+        "cpRunner.testsFolder": { "type": "string", "default": ".cp", "description": "Folder, next to each source file, where its tests are kept as JSON." },
+        "cpRunner.companion.enabled": { "type": "boolean", "default": true, "description": "Listen for problems sent by the Competitive Companion browser extension (localhost only)." },
+        "cpRunner.companion.port": { "type": "number", "default": 27121, "description": "Port for Competitive Companion. 27121 is one of its default ports; if another tool already uses it, pick another and add it in Competitive Companion's settings." },
+        "cpRunner.codeLens": { "type": "boolean", "default": true, "description": "Show Run tests, the last verdict and Add test above the first line." },
+        "cpRunner.statusBar": { "type": "boolean", "default": true, "description": "Show the last verdict in the status bar." },
+        "cpRunner.titleButton": { "type": "boolean", "default": false, "description": "Show a Run tests button in the editor title bar." },
+        "cpRunner.showPanelOnRun": { "type": "boolean", "default": true, "description": "Open the dashboard beside the editor when tests run." },
+        "cpRunner.notify": { "type": "boolean", "default": true, "description": "Show a notification with the verdict when the dashboard is closed." },
+        "cpRunner.saveBeforeRun": { "type": "boolean", "default": true, "description": "Save the file before running its tests." },
+        "cpRunner.runOnSave": { "type": "boolean", "default": false, "description": "Premium: run the tests every time the file is saved." },
+        "cpRunner.stress.timeBudgetSec": { "type": "number", "default": 120, "description": "Premium stress testing: stop after this many seconds." }
+      }
+    }
+  }
+}

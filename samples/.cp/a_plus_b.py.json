@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "problem": { "name": "A + B", "group": "CP Runner tour", "url": "", "timeLimit": 2000, "memoryLimit": 256, "interactive": false },
+  "tests": [
+    { "id": "t1", "input": "2\n1 2\n10 20\n", "output": "3\n30\n" },
+    { "id": "t2", "input": "3\n-5 5\n1000000000 1000000000\n0 0\n", "output": "0\n2000000000\n0\n" }
+  ],
+  "checker": null,
+  "stress": null,
+  "history": []
+}
